@@ -1,27 +1,54 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Kathmandu Life</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      background: #222;
-      color: white;
-      text-align: center;
-      font-family: Arial;
-    }
-    button {
-      padding: 15px 25px;
-      margin: 10px;
-      font-size: 18px;
-      border-radius: 10px;
-    }
-  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kathmandu Life</title>
+<style>
+body{margin:0;background:#202b36;color:white;text-align:center;font-family:Arial}
+h1{color:orange}
+button{padding:15px;margin:8px;font-size:18px;border:0;border-radius:10px}
+#city{background:#647b56;height:65vh;position:relative;overflow:hidden}
+#road{position:absolute;bottom:0;background:#333;width:100%;height:110px}
+#player{position:absolute;bottom:110px;left:45%;font-size:45px}
+#house{position:absolute;left:10%;bottom:110px;font-size:65px}
+#bike{position:absolute;right:10%;bottom:110px;font-size:50px}
+#game{display:none}
+</style>
 </head>
 <body>
-  <h1>Kathmandu Life</h1>
-  <h3>Welcome to Kathmandu!</h3>
-  <p>Your Open World Adventure</p>
-  <button onclick="alert('Game Started!')">START GAME</button>
+<h1>🏙️ Kathmandu Life</h1>
+<div id="menu">
+<p>Welcome to Kathmandu!</p>
+<button onclick="start()">START GAME</button>
+</div>
+<div id="game">
+<p id="money">Money: Rs. 1000</p>
+<div id="city">
+<div id="house">🏠</div>
+<div id="bike">🏍️</div>
+<div id="road"></div>
+<div id="player">🧍</div>
+</div>
+<button onclick="move(-20)">⬅️</button>
+<button onclick="move(20)">➡️</button>
+<button onclick="work()">💰 Work</button>
+</div>
+<script>
+let x=45;
+let money=1000;
+function start(){
+document.getElementById("menu").style.display="none";
+document.getElementById("game").style.display="block";
+}
+function move(n){
+x=Math.max(0,Math.min(90,x+n/5));
+document.getElementById("player").style.left=x+"%";
+}
+function work(){
+money+=100;
+document.getElementById("money").innerText="Money: Rs. "+money;
+}
+</script>
 </body>
 </html>
